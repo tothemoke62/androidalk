@@ -13,9 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.menu.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
-import org.w3c.dom.Text;
 //Popup menü DONE
 public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.VH> {
     private List<Recipe> items;

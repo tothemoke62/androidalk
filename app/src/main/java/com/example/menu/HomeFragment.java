@@ -30,6 +30,11 @@ public class HomeFragment extends Fragment {
             if (nav != null) nav.setSelectedItemId(R.id.nav_planner);
         });
 
+        binding.btnOpenRecipes.setOnClickListener(v -> {
+            BottomNavigationView nav = requireActivity().findViewById(R.id.bottomNavigationView);
+            if (nav != null) nav.setSelectedItemId(R.id.nav_recipes);
+        });
+
         binding.btnOpenShopping.setOnClickListener(v -> {
             BottomNavigationView nav = requireActivity().findViewById(R.id.bottomNavigationView);
             if (nav != null) nav.setSelectedItemId(R.id.nav_shopping_list);

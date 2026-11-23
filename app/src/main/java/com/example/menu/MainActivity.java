@@ -26,6 +26,9 @@ public class MainActivity extends AppCompatActivity {
             if (id == R.id.nav_home) {
                 loadFragment(new HomeFragment());
                 return true;
+            } else if (id == R.id.nav_recipes) {
+                loadFragment(new ReceptekFragment());
+                return true;
             } else if (id == R.id.nav_planner) {
                 loadFragment(new PlannerFragment());
                 return true;
