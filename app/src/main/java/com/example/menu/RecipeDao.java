@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
-import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -13,17 +12,17 @@ import java.util.List;
 @Dao
 public interface RecipeDao {
 
-    @Query("SELECT * FROM recipes ORDER BY id DESC")
+    @Query("SELECT * FROM recipes")
     LiveData<List<Recipe>> getAllRecipes();
 
-    @Query("SELECT * FROM recipes WHERE id = :id LIMIT 1")
-    Recipe getRecipeByIdSync(int id);
+    @Query("SELECT COUNT(*) FROM recipes")
+    int getCount();
 
-    @Query("SELECT * FROM recipes ORDER BY id DESC")
-    List<Recipe> getAllRecipesSync();
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert
     void insert(Recipe recipe);
+
+    @Insert
+    void insertAll(List<Recipe> recipes);
 
     @Update
     void update(Recipe recipe);

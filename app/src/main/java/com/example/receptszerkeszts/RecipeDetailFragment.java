@@ -45,16 +45,6 @@ public class RecipeDetailFragment extends Fragment {
     private TextView tvIngredients;
     private TextView tvDescription;
 
-    private Button btnDecrease;
-
-    private Button btnIncrease;
-
-    private Button btnEdit;
-
-    private Button btnDelete;
-
-    private Button btnBack;
-
     public static RecipeDetailFragment newInstance(int recipeId) {
         RecipeDetailFragment fragment = new RecipeDetailFragment();
         Bundle args = new Bundle();
