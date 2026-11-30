@@ -5,6 +5,10 @@
         android:icon="@android:drawable/ic_menu_today"
         android:title="Főoldal" />
     <item
+        android:id="@+id/nav_recipes"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Receptek" />
+    <item
         android:id="@+id/nav_planner"
         android:icon="@android:drawable/ic_menu_my_calendar"
         android:title="Tervező" />

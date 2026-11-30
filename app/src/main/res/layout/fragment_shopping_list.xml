@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="12dp">
 
     <TextView
+        android:id="@+id/tvFilterLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Bolt szűrő:"
         android:textSize="14sp"
         android:textStyle="bold"
         android:textColor="@color/black"
-        android:layout_marginBottom="4dp" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <HorizontalScrollView
-        android:layout_width="match_parent"
+        android:id="@+id/scrollStores"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:scrollbars="none"
-        android:layout_marginBottom="6dp">
+        app:layout_constraintTop_toBottomOf="@id/tvFilterLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupStores"
@@ -59,50 +64,61 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/tvNewItemLabel"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="8dp">
+        android:text="Új tétel: "
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        app:layout_constraintTop_toTopOf="@id/etNewItem"
+        app:layout_constraintBottom_toBottomOf="@id/etNewItem"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Új tétel: "
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="@color/black" />
+    <EditText
+        android:id="@+id/etNewItem"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:hint="pl. Fogkrém"
+        android:textSize="14sp"
+        android:paddingHorizontal="8dp"
+        android:background="@android:drawable/edit_text"
+        app:layout_constraintTop_toBottomOf="@id/scrollStores"
+        app:layout_constraintStart_toEndOf="@id/tvNewItemLabel"
+        app:layout_constraintEnd_toStartOf="@id/btnAdd" />
 
-        <EditText
-            android:id="@+id/etNewItem"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:hint="pl. Fogkrém"
-            android:textSize="14sp"
-            android:paddingHorizontal="8dp"
-            android:background="@android:drawable/edit_text" />
-
-        <Button
-            android:id="@+id/btnAdd"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:text="+ Hozzáad"
-            android:textSize="13sp"
-            android:layout_marginStart="6dp" />
-    </LinearLayout>
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginStart="6dp"
+        android:text="+ Hozzáad"
+        android:textSize="13sp"
+        app:layout_constraintTop_toTopOf="@id/etNewItem"
+        app:layout_constraintBottom_toBottomOf="@id/etNewItem"
+        app:layout_constraintStart_toEndOf="@id/etNewItem"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <View
-        android:layout_width="match_parent"
+        android:id="@+id/divider"
+        android:layout_width="0dp"
         android:layout_height="1dp"
+        android:layout_marginTop="8dp"
         android:background="#DDDDDD"
-        android:layout_marginBottom="6dp" />
+        app:layout_constraintTop_toBottomOf="@id/etNewItem"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvShoppingList"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_marginTop="6dp"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

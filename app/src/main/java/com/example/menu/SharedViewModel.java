@@ -1,8 +1,11 @@
 package com.example.menu;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,20 +14,63 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class SharedViewModel extends ViewModel {
+public class SharedViewModel extends AndroidViewModel {
 
-    private final MutableLiveData<List<Recipe>> availableRecipes = new MutableLiveData<>(new ArrayList<>());
+    private final RecipeDao recipeDao;
+    private final LiveData<List<Recipe>> availableRecipes;
     private final MutableLiveData<String> selectedPeriod = new MutableLiveData<>("Heti menü");
     private final MutableLiveData<Integer> portions = new MutableLiveData<>(2);
     private final MutableLiveData<List<DayMealPlan>> dayMealPlans = new MutableLiveData<>();
     private final MutableLiveData<List<ShoppingDisplayItem>> shoppingDisplayItems = new MutableLiveData<>(new ArrayList<>());
 
-    public SharedViewModel() {
+    public SharedViewModel(@NonNull Application application) {
+        super(application);
+        AppDatabase db = AppDatabase.getDatabase(application);
+        recipeDao = db.recipeDao();
+        availableRecipes = recipeDao.getAllRecipes();
         updateDaysForPeriod("Heti menü");
+
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            if (recipeDao.getAllRecipesSync() != null && recipeDao.getAllRecipesSync().isEmpty()) {
+                List<Ingredient> sampleIngredients = new ArrayList<>();
+                sampleIngredients.add(new Ingredient("Csirkemell", 500.0, "g", "Hús", "Lidl"));
+                sampleIngredients.add(new Ingredient("Rizs", 200.0, "g", "Szárazáru", "SPAR"));
+
+                Recipe sample = new Recipe();
+                sample.setName("Csirkés rizs");
+                sample.setCategory("Ebéd");
+                sample.setPrepTimeMinutes(30);
+                sample.setImageUrl("");
+                sample.setDescription("Egyszerű és gyors mindennapi étel.");
+                sample.setDefaultPortions(2);
+                sample.setIngredients(sampleIngredients);
+                recipeDao.insert(sample);
+            }
+        });
     }
 
-    public void setAvailableRecipes(List<Recipe> recipes) {
-        this.availableRecipes.setValue(recipes != null ? recipes : new ArrayList<>());
+    public void addRecipe(Recipe recipe) {
+        AppDatabase.databaseWriteExecutor.execute(() -> recipeDao.insert(recipe));
+    }
+
+    public void updateRecipe(Recipe recipe) {
+        AppDatabase.databaseWriteExecutor.execute(() -> recipeDao.update(recipe));
+    }
+
+    public void deleteRecipe(Recipe recipe) {
+        AppDatabase.databaseWriteExecutor.execute(() -> recipeDao.delete(recipe));
+    }
+
+    public Recipe getRecipeById(int id) {
+        List<Recipe> list = availableRecipes.getValue();
+        if (list != null) {
+            for (Recipe r : list) {
+                if (r.getId() == id) {
+                    return r;
+                }
+            }
+        }
+        return null;
     }
 
     public LiveData<List<Recipe>> getAvailableRecipes() { return availableRecipes; }
@@ -103,7 +149,7 @@ public class SharedViewModel extends ViewModel {
             }
 
             if (foundRecipe != null && !foundRecipe.getIngredients().isEmpty()) {
-                double scale = (double) count / (double) foundRecipe.getDefaultPortions();
+                double scale = (double) count;
                 for (Ingredient ing : foundRecipe.getIngredients()) {
                     String store = (ing.getPreferredStore() != null && !ing.getPreferredStore().isEmpty()) ? ing.getPreferredStore() : "Lidl";
                     String key = ing.getName().toLowerCase() + "_" + ing.getUnit().toLowerCase() + "_" + store;
@@ -146,10 +192,10 @@ public class SharedViewModel extends ViewModel {
         for (Map.Entry<String, List<Aggregated>> entry : grouped.entrySet()) {
             String store = entry.getKey();
             String headerTitle;
-            if ("Lidl".equals(store)) headerTitle = "🥩 HÚSÁRU & ZÖLDSÉG (Lidl)";
-            else if ("SPAR".equals(store)) headerTitle = "🥛 TEJTERMÉK & SZÁRAZÁRU (SPAR)";
-            else if ("Piac".equals(store)) headerTitle = "🥕 PIAC & FRISS ÁRU (Piac)";
-            else headerTitle = "🛒 " + store;
+            if ("Lidl".equals(store)) headerTitle = "HÚSÁRU & ZÖLDSÉG (Lidl)";
+            else if ("SPAR".equals(store)) headerTitle = "TEJTERMÉK & SZÁRAZÁRU (SPAR)";
+            else if ("Piac".equals(store)) headerTitle = "PIAC & FRISS ÁRU (Piac)";
+            else headerTitle = store;
 
             result.add(new ShoppingDisplayItem.Header(headerTitle, store));
 
@@ -170,7 +216,7 @@ public class SharedViewModel extends ViewModel {
             for (ShoppingDisplayItem item : prev) {
                 if (item instanceof ShoppingDisplayItem.Product && "Egyéb".equals(item.getStore())) {
                     if (!hasOther) {
-                        result.add(new ShoppingDisplayItem.Header("🧼 EGYÉB", "Egyéb"));
+                        result.add(new ShoppingDisplayItem.Header("EGYÉB", "Egyéb"));
                         hasOther = true;
                     }
                     result.add(item);
@@ -202,7 +248,7 @@ public class SharedViewModel extends ViewModel {
             }
         }
         if (!hasHeader) {
-            String title = "Egyéb".equals(store) ? "🧼 EGYÉB" : "🛒 " + store;
+            String title = "Egyéb".equals(store) ? "EGYÉB" : store;
             current.add(new ShoppingDisplayItem.Header(title, store));
         }
         current.add(new ShoppingDisplayItem.Product(name, store, false));
