@@ -15,6 +15,10 @@ public interface RecipeDao {
     @Query("SELECT * FROM recipes")
     LiveData<List<Recipe>> getAllRecipes();
 
+    @Query("SELECT * FROM recipes")
+    List<Recipe> getAllRecipesSync();
+
+
     @Query("SELECT COUNT(*) FROM recipes")
     int getCount();
 
