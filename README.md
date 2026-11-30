@@ -20,4 +20,4 @@ Az alkalmazás célja, hogy segítse a felhasználókat a mindennapi étkezések
 - **Bevásárlólista (`ShoppingListFragment`):**
   - Összesített hozzávalók megjelenítése boltok/kategóriák szerint csoportosítva (`Lidl`, `SPAR`, `Piac`, `Egyéb`).
   - Szűrés bolt szerint, egyedi tételek felvétele, tételek kipipálása (áthúzással) és törlése.
-- **Helyi adattárolás:** A receptek és hozzávalóik `Room` adatbázisban tárolódnak a készüléken.
+- **Helyi adattárolás:** A receptek és hozzávalóik `Room` adatbázisban tárolódnak a készüléken. Részletes leírás: [docs/feature-recept-adatbazis.md](docs/feature-recept-adatbazis.md).

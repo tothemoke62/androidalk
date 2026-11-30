@@ -77,7 +77,7 @@ public abstract class AppDatabase extends RoomDatabase {
                         "Palacsinta",
                         "Desszert",
                         25,
-                        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Palacsinta.jpg/1280px-Palacsinta.jpg",
+                        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Palacsinta.jpg/960px-Palacsinta.jpg",
                         "Vékony, serpenyőben sütött tészta, amelyet lekvárral, kakaóval vagy túróval töltenek.",
                         2,
                         Arrays.asList(
