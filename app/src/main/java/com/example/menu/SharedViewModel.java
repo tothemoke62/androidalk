@@ -29,6 +29,24 @@ public class SharedViewModel extends AndroidViewModel {
         recipeDao = db.recipeDao();
         availableRecipes = recipeDao.getAllRecipes();
         updateDaysForPeriod("Heti menü");
+
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            if (recipeDao.getAllRecipesSync() != null && recipeDao.getAllRecipesSync().isEmpty()) {
+                List<Ingredient> sampleIngredients = new ArrayList<>();
+                sampleIngredients.add(new Ingredient("Csirkemell", 500.0, "g", "Hús", "Lidl"));
+                sampleIngredients.add(new Ingredient("Rizs", 200.0, "g", "Szárazáru", "SPAR"));
+
+                Recipe sample = new Recipe();
+                sample.setName("Csirkés rizs");
+                sample.setCategory("Ebéd");
+                sample.setPrepTimeMinutes(30);
+                sample.setImageUrl("");
+                sample.setDescription("Egyszerű és gyors mindennapi étel.");
+                sample.setDefaultPortions(2);
+                sample.setIngredients(sampleIngredients);
+                recipeDao.insert(sample);
+            }
+        });
     }
 
     public void addRecipe(Recipe recipe) {

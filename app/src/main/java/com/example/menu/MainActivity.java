@@ -7,6 +7,8 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import com.example.menu.databinding.ActivityMainBinding;
+import com.example.receptszerkeszts.RecipeDetailFragment;
+import com.example.receptbongeszo.RecipeBrowserFragment;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -27,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
             loadFragment(new HomeFragment());
         }
 
-        binding.bottomNavigationView.setOnItemSelectedListener(item -> {
+            binding.bottomNavigationView.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 loadFragment(new HomeFragment());
@@ -37,6 +39,9 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             } else if (id == R.id.nav_planner) {
                 loadFragment(new PlannerFragment());
+                return true;
+            } else if (id == R.id.nav_recipes) {
+                loadFragment(new RecipeBrowserFragment());
                 return true;
             } else if (id == R.id.nav_shopping_list) {
                 loadFragment(new ShoppingListFragment());
