@@ -28,9 +28,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             context.getApplicationContext(),
                             AppDatabase.class,
                             "menu.db"
-                    ).createFromAsset("databases/menu.db")
-                            .fallbackToDestructiveMigration()
-                            .build();
+                    ).build();
                     seedIfEmpty(INSTANCE);
                 }
             }
