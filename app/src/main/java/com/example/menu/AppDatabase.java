@@ -36,6 +36,7 @@ public abstract class AppDatabase extends RoomDatabase {
         return INSTANCE;
     }
 
+    //ha az adatbázis üres akkor ezek jelennek meg
     private static void seedIfEmpty(AppDatabase db) {
         databaseWriteExecutor.execute(() -> {
             RecipeDao dao = db.recipeDao();
